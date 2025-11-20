@@ -19,7 +19,7 @@ kotlin {
             jvmTarget.set(JvmTarget.JVM_11)
         }
     }
-    
+
     listOf(
         iosX64(),
         iosArm64(),
@@ -79,10 +79,10 @@ kotlin {
         nativeMain.dependencies {
             implementation(libs.ktor.client.darwin)
         }
-
-        dependencies {
-            ksp(libs.androidx.room.compiler)
-        }
+//
+//        dependencies {
+//            ksp(libs.androidx.room.compiler)
+//        }
     }
 }
 
@@ -115,6 +115,10 @@ android {
 
 dependencies {
     debugImplementation(compose.uiTooling)
+
+    // Correctly apply KSP for the Android target
+    add("kspAndroid", libs.androidx.room.compiler)
+    add("kspAndroidTest", libs.androidx.room.compiler) // For instrumented tests
 }
 
 compose.desktop {
